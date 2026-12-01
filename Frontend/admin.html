@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Mimo · Panel de notificaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="admin">
+    <header><span id="logo"></span><h1>Panel de notificaciones</h1></header>
+    <section class="panel">
+      <h2>Conexión</h2>
+      <div class="cols">
+        <div><label for="server">Servidor (backend)</label><input id="server" placeholder="http://192.168.1.50:5000"></div>
+        <div><label for="key">Clave de API</label><input id="key" type="password" autocomplete="off"></div>
+      </div>
+    </section>
+    <div class="cols">
+      <div class="stack">
+        <section class="panel">
+          <h2>Enviar una notificación</h2>
+          <label for="type">Tipo</label>
+          <select id="type">
+            <option value="info">Aviso general (mensaje propio)</option>
+            <option value="agotado">Producto agotado</option>
+            <option value="disponible">Producto disponible</option>
+          </select>
+          <div id="product-box" hidden><label for="product">Producto</label><select id="product"></select></div>
+          <label for="message">Mensaje <span class="hint">(en productos es opcional)</span></label>
+          <textarea id="message" maxlength="200" placeholder="Ej. Hoy 2x1 en conchas hasta las 5 pm"></textarea>
+          <div class="row-btns"><button class="btn btn-primary" id="send">Enviar al kiosco</button></div>
+          <p class="feedback" id="feedback" role="status"></p>
+        </section>
+        <section class="panel">
+          <h2>Transferencias por confirmar</h2>
+          <div id="pending"></div>
+        </section>
+        <section class="panel">
+          <h2>Historial de notificaciones</h2>
+          <ul class="history" id="history"></ul>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>Productos</h2>
+        <p class="hint" style="margin:0 0 8px">Agotado se ve gris en el menú. Descontinuado desaparece del menú.</p>
+        <div class="list-scroll" id="products"></div>
+        <div class="row-btns"><button class="btn btn-ghost" id="restock">Volver disponibles todos los agotados</button></div>
+      </section>
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="js/drawings.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

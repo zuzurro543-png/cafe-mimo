@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Mimo · Autocobro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. Introducción -->
+  <section id="intro" class="screen active">
+    <div class="intro-art" id="intro-art"></div>
+    <h1 class="intro-title">Café Mimo</h1>
+    <p class="intro-sub">Café y postres hechos con cariño.<br>Pide aquí, sin filas ni prisas.</p>
+    <button id="start" class="btn btn-primary btn-xl">Comenzar pedido</button>
+  </section>
+
+  <!-- 2. Menú + carrito -->
+  <section id="menu" class="screen">
+    <header class="top">
+      <div class="brand"><span class="brand-art" id="brand-art"></span><span>Café Mimo</span></div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="cafe">Cafés</button>
+        <button class="tab" role="tab" data-tab="postre">Postres</button>
+      </nav>
+      <span class="status" id="status" title="Conexión con el servidor"><i></i><span>Conectando…</span></span>
+    </header>
+    <div class="layout">
+      <main>
+        <h2 id="cat-title">Cafés</h2>
+        <div id="grid" class="grid"></div>
+      </main>
+      <aside class="cart" aria-label="Tu pedido">
+        <h2>Tu pedido</h2>
+        <ul id="lines" class="lines"></ul>
+        <div class="cart-foot">
+          <div class="total-row"><span>Total</span><strong id="total">$0.00</strong></div>
+          <p class="iva">IVA incluido · Precios en pesos mexicanos</p>
+          <button id="pay" class="btn btn-primary btn-block" disabled>Pagar</button>
+          <button id="clear" class="btn btn-ghost btn-block" disabled>Vaciar pedido</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. Pago -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal-body"></div>
+  </div>
+
+  <!-- 4. Recibo -->
+  <section id="receipt" class="screen">
+    <div class="receipt-wrap">
+      <div class="ticket" id="ticket"></div>
+      <div class="receipt-actions">
+        <button id="print" class="btn btn-ghost">Imprimir recibo</button>
+        <button id="again" class="btn btn-primary">Nuevo pedido</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="js/drawings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
